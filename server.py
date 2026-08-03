@@ -1,7 +1,7 @@
 import subprocess
 import sys
 from pyngrok import ngrok
-server_exe_path = r"/home/vasiliy/Documents/server/server"
+server_exe_path = r"exe_path"
 process = subprocess.Popen(
     ["stdbuf", "-oL", "-eL", server_exe_path],
     stdout=subprocess.PIPE,
@@ -9,7 +9,7 @@ process = subprocess.Popen(
     text=True
 )
 
-ngrok.set_auth_token("2MumHfJ2fXDCdzgZbzDzInbW9xa_22BaEktsU5KxSsp4zVcbZ")
+ngrok.set_auth_token("your auth token")
 listener = ngrok.connect(8080)
 print(f"\n[NGROK LINK: ]{listener.public_url}\n")
 try:
